@@ -1,7 +1,8 @@
 "use client";
 
 import type { MenuProps } from "antd";
-import { Breadcrumb, Layout, theme } from "antd";
+import { Layout, theme } from "antd";
+import HeaderPage from "./Header";
 
 const { Content } = Layout;
 
@@ -12,11 +13,8 @@ const Contents = ({ children }: { children: React.ReactNode }) => {
     token: { colorBgContainer },
   } = theme.useToken();
   return (
-    <Content style={{ minHeight: "100vh", margin: "0 16px" }}>
-      <Breadcrumb style={{ margin: "16px 0" }}>
-        <Breadcrumb.Item>User</Breadcrumb.Item>
-        <Breadcrumb.Item>Bill</Breadcrumb.Item>
-      </Breadcrumb>
+    <Content style={{ minHeight: "100vh", background: "#fff" }}>
+      <HeaderPage />
       <div style={{ padding: 24, background: colorBgContainer }}>
         {children}
       </div>

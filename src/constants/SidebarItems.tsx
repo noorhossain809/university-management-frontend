@@ -18,7 +18,7 @@ export const SidebarItems = (role: string) => {
       icon: <ProfileOutlined />,
       children: [
         {
-          label: <Link href={`/${role}/profile`}>Account Profile</Link>,
+          label: <Link href={`/${role}`}>Account Profile</Link>,
           key: `/${role}/profile`,
         },
         {
@@ -101,7 +101,7 @@ export const SidebarItems = (role: string) => {
         {
           label: (
             <Link href={`/${role}/offered-course-section`}>
-              Course sections
+              offered course sections
             </Link>
           ),
           key: `/${role}/offered-course-section`,
@@ -122,25 +122,14 @@ export const SidebarItems = (role: string) => {
     ...defaultSidebarItems,
     ...commonAdminSidebarItems,
     {
-      label: <Link href={`/${role}/admin`}>Manage-Admin</Link>,
+      label: <Link href={`/${role}/admin`}>Manage Admin</Link>,
       key: `/${role}/admin`,
       icon: <TableOutlined />,
     },
     {
-      label: <Link href={`/${role}/user`}>Manage-User</Link>,
+      label: <Link href={`/${role}/user`}>Manage User</Link>,
       key: `/${role}/user`,
       icon: <TableOutlined />,
-    },
-    {
-      label: "Manage-Permission",
-      key: "manage-permission",
-      icon: <AppstoreOutlined />,
-      children: [
-        {
-          label: <Link href={`/${role}/permission`}>View permissions</Link>,
-          key: `/${role}/permission`,
-        },
-      ],
     },
     {
       label: "Management",
@@ -171,7 +160,7 @@ export const SidebarItems = (role: string) => {
       icon: <TableOutlined />,
     },
     {
-      label: <Link href={`/${role}/course/schedules`}>Course Schedule</Link>,
+      label: <Link href={`/${role}/courses/schedules`}>Course Schedule</Link>,
       key: `/${role}/course/schedules`,
       icon: <ScheduleOutlined />,
     },
@@ -191,8 +180,8 @@ export const SidebarItems = (role: string) => {
       icon: <FileTextOutlined />,
     },
   ];
+  if (role === "super_admin") return superAdminSidebarItems;
   if (role === "admin") return adminSidebarItems;
-  if (role === "super-admin") return superAdminSidebarItems;
   if (role === "faculty") return facultySidebarItems;
   if (role === "student") return studentSidebarItems;
   else {
